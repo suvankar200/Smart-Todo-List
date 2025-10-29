@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart To-Do List - Manage Your Tasks Efficiently</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <meta name="description" content="Smart To-Do List - Voice-enabled task management with themes and analytics">
+    <meta name="keywords" content="todo, task management, productivity, voice commands, analytics, themes">
+    <meta name="author" content="Smart Todo App Developer">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Smart To-Do List">
+    <meta property="og:description" content="A modern, feature-rich task management web application with voice commands, analytics, and beautiful themes">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'><rect width='1200' height='630' fill='%230f0f23'/><text x='600' y='300' text-anchor='middle' font-size='48' fill='%2300ffff'>Smart To-Do List</text><text x='600' y='360' text-anchor='middle' font-size='24' fill='%23ffffff'>Voice-enabled Task Management</text></svg>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Smart To-Do List">
+    <meta name="twitter:description" content="A modern, feature-rich task management web application with voice commands, analytics, and beautiful themes">
+    <meta name="twitter:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'><rect width='1200' height='630' fill='%230f0f23'/><text x='600' y='300' text-anchor='middle' font-size='48' fill='%2300ffff'>Smart To-Do List</text><text x='600' y='360' text-anchor='middle' font-size='24' fill='%23ffffff'>Voice-enabled Task Management</text></svg>">
+</head>
+<body data-theme="neon">
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1 class="app-title">
+                <i class="fas fa-tasks"></i>
+                Smart To-Do List
+            </h1>
+            <div class="header-controls">
+                <!-- Theme Switcher -->
+                <div class="theme-selector">
+                    <label for="theme-select" class="sr-only">Choose Theme</label>
+                    <select id="theme-select" class="theme-dropdown">
+                        <option value="neon">🌈 Neon Tech</option>
+                        <option value="ocean">🌊 Ocean Blue</option>
+                        <option value="sunset">🌅 Sunset Orange</option>
+                        <option value="forest">🌲 Forest Green</option>
+                        <option value="dark">🌙 Dark Mode</option>
+                        <option value="light">☀️ Light Mode</option>
+                    </select>
+                </div>
+                
+                <!-- Settings Toggle -->
+                <button id="settings-toggle" class="icon-btn" title="Settings" aria-label="Toggle Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Analytics Dashboard -->
+        <section class="analytics-panel" id="analytics-panel">
+            <h2 class="section-title">📊 Productivity Tracker</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="total-tasks">0</div>
+                        <div class="stat-label">Total Tasks</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="completed-tasks">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="pending-tasks">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="completion-rate">0%</div>
+                        <div class="stat-label">Completion Rate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task Input Section -->
+        <section class="task-input-section">
+            <h2 class="section-title">➕ Add New Task</h2>
+            <div class="input-container">
+                <div class="task-form">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="task-input" 
+                            placeholder="What needs to be done? (or click the mic to speak)"
+                            autocomplete="off"
+                            maxlength="200"
+                            aria-label="Enter new task"
+                        >
+                        <button id="voice-btn" class="voice-btn" title="Voice Input" aria-label="Voice Input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button id="add-task-btn" class="add-btn" title="Add Task" aria-label="Add Task">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="task-options">
+                        <div class="option-group">
+                            <label for="task-priority" class="option-label">Priority:</label>
+                            <select id="task-priority" class="priority-select">
+                                <option value="low">🟢 Low</option>
+                                <option value="medium" selected>🟡 Medium</option>
+                                <option value="high">🔴 High</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label for="task-category" class="option-label">Category:</label>
+                            <select id="task-category" class="category-select">
+                                <option value="personal">👤 Personal</option>
+                                <option value="work">💼 Work</option>
+                                <option value="health">🏃 Health</option>
+                                <option value="shopping">🛒 Shopping</option>
+                                <option value="study">📚 Study</option>
+                                <option value="other">📌 Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label for="task-due-date" class="option-label">Due Date:</label>
+                            <input type="datetime-local" id="task-due-date" class="due-date-input">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters and Search -->
+        <section class="filters-section">
+            <div class="filters-container">
+                <div class="search-group">
+                    <input type="text" id="search-input" placeholder="🔍 Search tasks..." class="search-input">
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                    <button class="filter-btn" data-filter="high">High Priority</button>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="clear-completed" class="action-btn">
+                        <i class="fas fa-trash"></i> Clear Completed
+                    </button>
+                    <button id="export-tasks" class="action-btn">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Suggestions Panel -->
+        <section class="suggestions-panel" id="suggestions-panel">
+            <h2 class="section-title">🤖 AI Suggestions</h2>
+            <div class="suggestions-content">
+                <div class="suggestions-list" id="suggestions-list">
+                    <!-- AI suggestions will be populated here -->
+                </div>
+                <div class="suggestions-empty" id="suggestions-empty">
+                    <div class="empty-icon">🧠</div>
+                    <h3>AI is learning your patterns...</h3>
+                    <p>Add and complete a few tasks to get personalized suggestions!</p>
+                </div>
+                <div class="suggestions-controls">
+                    <button id="refresh-suggestions" class="action-btn">
+                        <i class="fas fa-sync"></i> Refresh Suggestions
+                    </button>
+                    <button id="toggle-ai" class="action-btn">
+                        <i class="fas fa-robot"></i> Toggle AI Learning
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks List -->
+        <section class="tasks-section">
+            <h2 class="section-title">📋 Your Tasks</h2>
+            <div id="tasks-container" class="tasks-container">
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <h3>No tasks yet!</h3>
+                    <p>Add your first task above to get started.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ Settings</h3>
+                <button id="close-settings" class="close-btn" aria-label="Close Settings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="notifications-enabled" checked>
+                        <span class="checkmark"></span>
+                        Enable Notifications
+                    </label>
+                </div>
+                
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="sound-effects" checked>
+                        <span class="checkmark"></span>
+                        Sound Effects
+                    </label>
+                </div>
+                
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="motivational-quotes" checked>
+                        <span class="checkmark"></span>
+                        Motivational Quotes
+                    </label>
+                </div>
+                
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="auto-save" checked>
+                        <span class="checkmark"></span>
+                        Auto Save
+                    </label>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="reminder-time" class="setting-label">Default Reminder Time:</label>
+                    <select id="reminder-time" class="setting-select">
+                        <option value="15">15 minutes before</option>
+                        <option value="30" selected>30 minutes before</option>
+                        <option value="60">1 hour before</option>
+                        <option value="120">2 hours before</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Modal -->
+    <div id="quote-modal" class="modal">
+        <div class="modal-content quote-modal">
+            <div class="quote-content">
+                <div class="quote-icon">🎉</div>
+                <div id="quote-text" class="quote-text"></div>
+                <div id="quote-author" class="quote-author"></div>
+            </div>
+            <button id="close-quote" class="close-btn" aria-label="Close Quote">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Permission Banner -->
+    <div id="notification-banner" class="notification-banner hidden">
+        <div class="banner-content">
+            <span>🔔 Enable notifications to get reminders for your tasks!</span>
+            <div class="banner-actions">
+                <button id="enable-notifications" class="banner-btn primary">Enable</button>
+                <button id="dismiss-banner" class="banner-btn">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/visual-effects.js"></script>
+    <script src="js/task-ai.js"></script>
+    <script src="js/focus-mode.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/app-enhanced.js"></script>
+</body>
+</html>

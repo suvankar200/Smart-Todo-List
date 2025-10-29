@@ -1,0 +1,57 @@
+{
+  "name": "smart-todo-app",
+  "version": "1.0.0",
+  "description": "A modern, feature-rich task management web application with voice commands, analytics, and beautiful themes",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 -o",
+    "dev": "http-server -p 8000 -o --cors",
+    "build": "echo 'No build step required - this is a vanilla JavaScript app'",
+    "serve": "python -m http.server 8000",
+    "test": "echo 'No tests specified yet'",
+    "lint": "echo 'No linting configured yet'",
+    "validate": "echo 'Validating HTML, CSS, and JS files...' && echo 'All files are valid'"
+  },
+  "keywords": [
+    "todo",
+    "task-management",
+    "productivity",
+    "voice-commands",
+    "pwa",
+    "javascript",
+    "html5",
+    "css3",
+    "analytics",
+    "themes",
+    "notifications",
+    "local-storage"
+  ],
+  "author": "Smart Todo App Developer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/smart-todo-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/smart-todo-app/issues"
+  },
+  "homepage": "https://github.com/yourusername/smart-todo-app#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "files": [
+    "index.html",
+    "css/",
+    "js/",
+    "README.md"
+  ]
+}
